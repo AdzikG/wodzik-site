@@ -1,0 +1,15 @@
+stitch/
+# website pictures: only those the page shows are kept (tools/screenshots.py makes them all)
+zrzuty/*
+!zrzuty/mist-00-hero.png
+!zrzuty/*-02-swipe.png
+!zrzuty/*-06-t9.png
+!zrzuty/*-07-kod.png
+!zrzuty/*-11-ustawienia-panel-skrotow.png
+!zrzuty/*-12-rzad-cyfr.png
+!zrzuty/*-13-skroty-ctrl.png
+!zrzuty/*-14-autoklik.png
+!zrzuty/*-15-swipe-postojem.png
+!zrzuty/*-16-poprawianie.png
+!zrzuty/*-17-ustawienia-wyglad.png
+!zrzuty/*-19-nurek.png

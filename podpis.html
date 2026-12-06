@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zasady podpisywania (Code signing policy): Wodzik</title>
+<link rel="canonical" href="https://wodzik.app/podpis.html">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  .reads h1 { margin-bottom: 8px; }
+  .reads h2 { font-size: 19px; margin: 26px 0 8px; }
+  .reads p + p { margin-top: 6px; }
+</style>
+</head>
+<body>
+<main class="wrap section">
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="32" height="32">Wodzik</a>
+  <div class="reads cap">
+    <h1>Zasady podpisywania (Code signing policy)</h1>
+    <p>Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>.</p>
+    <p>Wniosek o podpis złożony. Wersja 0.12.1 i starsze nie są podpisane.</p>
+    <h2>Co jest podpisywane</h2>
+    <ul>
+      <li><code>Wodzik.exe</code> i instalator <code>Wodzik-&lt;wersja&gt;-setup.exe</code> z <a href="https://github.com/AdzikG/wodzik/releases">wydań na GitHubie</a>. Nic innego.</li>
+      <li>Pliki buduje GitHub Actions (<a href="https://github.com/AdzikG/wodzik/blob/main/.github/workflows/build.yml"><code>build.yml</code></a>) na serwerach GitHuba z otagowanego commita repozytorium <a href="https://github.com/AdzikG/wodzik">AdzikG/wodzik</a>, nigdy na prywatnym komputerze.</li>
+      <li>Każde wydanie zatwierdza ręcznie osoba zatwierdzająca, zanim zostanie podpisane.</li>
+    </ul>
+    <h2>Role</h2>
+    <ul>
+      <li>Autorzy (committers) i recenzenci (reviewers): <a href="https://github.com/AdzikG">Pawel Gizinski</a>. Zmiany od innych osób są przeglądane przed przyjęciem.</li>
+      <li>Zatwierdzający (approvers): <a href="https://github.com/AdzikG">Pawel Gizinski</a>.</li>
+    </ul>
+    <h2>Prywatność</h2>
+    <p>Program nie przesyła żadnych informacji do innych systemów w sieci, chyba że użytkownik wyraźnie o to poprosi (na przykład kliknie link „Wesprzyj”, który otwiera stronę w przeglądarce). Więcej: <a href="dane-osobowe.html">Dane osobowe</a>.</p>
+    <h2>Zmiany w systemie</h2>
+    <p>Instalator pyta o uruchamianie z Windows i skrót na pulpicie. Program odinstalujesz w Ustawieniach Windows → Aplikacje.</p>
+
+    <h2 lang="en">Code signing policy (English)</h2>
+    <div lang="en">
+      <p>Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>. Application pending; version 0.12.1 and earlier are unsigned.</p>
+      <ul>
+        <li>Signed files: <code>Wodzik.exe</code> and the installer <code>Wodzik-&lt;version&gt;-setup.exe</code> of the <a href="https://github.com/AdzikG/wodzik/releases">GitHub releases</a>, nothing else. They are built by GitHub Actions on GitHub-hosted runners from a tagged commit of <a href="https://github.com/AdzikG/wodzik">AdzikG/wodzik</a>; every signing request is approved manually.</li>
+        <li>Committers and reviewers: <a href="https://github.com/AdzikG">Pawel Gizinski</a>. Contributions from others are reviewed before they are merged.</li>
+        <li>Approvers: <a href="https://github.com/AdzikG">Pawel Gizinski</a>.</li>
+        <li>Privacy: this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. <a href="dane-osobowe.html">Privacy policy (Polish)</a>.</li>
+        <li>System changes: the installer asks before adding start with Windows and a desktop shortcut; uninstall in Windows Settings → Apps.</li>
+      </ul>
+    </div>
+    <p><a href="./">Wróć na stronę główną</a></p>
+  </div>
+</main>
+</body>
+</html>

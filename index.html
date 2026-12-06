@@ -38,6 +38,9 @@
   "operatingSystem": "Windows 11",
   "inLanguage": ["pl", "en"],
   "isAccessibleForFree": true,
+  "softwareVersion": "0.12.1",
+  "downloadUrl": "https://github.com/AdzikG/wodzik/releases/latest",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}
 }]
 </script>
@@ -83,7 +86,7 @@
       <h1>Jedno słowo.<br><span>Jeden ruch.</span></h1>
       <p>Klawiatura ekranowa dla osób, którym trudno pisać na zwykłej klawiaturze. Przeciągasz kursor przez litery, a Wodzik wpisuje całe słowo.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#kontakt"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=602ebe4afe#mail"/></svg>Napisz do mnie</a>
+        <a class="btn btn-primary" href="#kontakt"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=602ebe4afe#download"/></svg>Pobierz</a>
         <a class="btn btn-ghost" href="#swipe">Jak to działa</a>
       </div>
       <ul class="pills" aria-label="W skrócie">
@@ -445,8 +448,8 @@
         <p>W KeePass, 1Password i Bitwardenie Wodzik od początku działa jak w trybie prywatnym. Inne programy dopiszesz w ustawieniach.</p>
       </article>
       <article class="card cap">
-        <h3>Kod będzie otwarty</h3>
-        <p>Opublikuję go na licencji GNU GPL 3. W kodzie sprawdzisz, co Wodzik odczytuje, co zapisuje i że nie łączy się z internetem.</p>
+        <h3>Kod jest otwarty</h3>
+        <p>Na licencji GNU GPL 3, <a href="https://github.com/AdzikG/wodzik">na GitHubie</a>. W kodzie sprawdzisz, co Wodzik odczytuje, co zapisuje i że nie łączy się z internetem.</p>
       </article>
     </div>
     <div class="reads cap">
@@ -466,10 +469,16 @@
 <section class="wrap" id="kontakt" aria-labelledby="kontakt-tytul">
   <div class="download cap">
     <img src="logo.svg" alt="" width="80" height="80">
-    <h2 id="kontakt-tytul">Wkrótce do pobrania</h2>
-    <p>Chcesz sprawdzić Wodzika wcześniej albo czegoś Ci w nim brakuje? Napisz do mnie. Jeśli chcesz pomóc mi go rozwijać, możesz postawić kawę.</p>
+    <h2 id="kontakt-tytul">Pobierz Wodzika</h2>
+    <p>Dla Windows 11: instalator albo wersja bez instalacji (ZIP). Program nie ma jeszcze podpisu cyfrowego, więc przy pierwszym uruchomieniu Windows pokaże ostrzeżenie: wybierz „Więcej informacji”, a potem „Uruchom mimo to”.</p>
     <div class="actions">
-      <a class="btn btn-primary btn-big" id="mail" data-user="hello" data-domain="wodzik.app" data-subject="Wodzik"
+      <a class="btn btn-primary btn-big" href="https://github.com/AdzikG/wodzik/releases/latest"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=602ebe4afe#download"/></svg>Pobierz</a>
+      <a class="btn btn-ghost btn-big" href="https://github.com/AdzikG/wodzik"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=602ebe4afe#github"/></svg>Kod źródłowy</a>
+    </div>
+    <small>Przy każdej wersji sumy SHA-256 plików i lista składników (SBOM).</small>
+    <p>Czegoś Ci brakuje albo coś nie działa? Napisz do mnie. Jeśli chcesz pomóc mi go rozwijać, możesz postawić kawę.</p>
+    <div class="actions">
+      <a class="btn btn-ghost" id="mail" data-user="hello" data-domain="wodzik.app" data-subject="Wodzik"
          href="#kontakt"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=602ebe4afe#mail"/></svg>Napisz do mnie</a>
       <a class="coffee" href="https://buycoffee.to/wodzik" target="_blank" rel="noopener"><img src="buycoffee.png" width="351" height="92" alt="Postaw kawę na buycoffee.to"></a>
     </div>
@@ -487,7 +496,7 @@
       </details>
       <details class="cap">
         <summary>Ile kosztuje?</summary>
-        <p>Nic, i nie ma płatnej wersji. Kod będzie otwarty, na licencji GNU GPL 3.</p>
+        <p>Nic, i nie ma płatnej wersji. Kod jest otwarty, na licencji GNU GPL 3.</p>
       </details>
       <details class="cap">
         <summary>Jak pokazać albo schować klawiaturę?</summary>
@@ -519,6 +528,7 @@
       <a href="#prywatnosc">Prywatność</a>
       <a href="dane-osobowe.html">Dane osobowe</a>
       <a href="#kontakt">Kontakt</a>
+      <a href="https://github.com/AdzikG/wodzik">Kod</a>
       <a href="https://buycoffee.to/wodzik">Wesprzyj</a>
     </nav>
     <div class="legal">© 2026 Pawel Gizinski. Kod: GNU GPL 3.

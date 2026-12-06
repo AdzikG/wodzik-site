@@ -3,18 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wodzik: klawiatura ekranowa dla Windows 11</title>
-<meta name="description" content="Prowadzisz kursor po literach, a Wodzik wpisuje całe słowo, także bez klikania. Darmowa klawiatura ekranowa dla Windows 11, po polsku i angielsku.">
+<title>Wodzik – darmowa klawiatura ekranowa dla Windows 11</title>
+<link rel="canonical" href="https://wodzik.app/">
+<meta name="description" content="Klawiatura ekranowa dla Windows 11 dla osób, którym trudno pisać na zwykłej klawiaturze. Przeciągasz kursor przez litery, a Wodzik wpisuje całe słowo.">
 <meta name="theme-color" content="#e2e9f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14181e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wodzik">
+<meta property="og:url" content="https://wodzik.app/">
+<meta property="og:locale" content="pl_PL">
 <meta property="og:title" content="Wodzik: jedno słowo, jeden ruch">
-<meta property="og:description" content="Prowadzisz kursor po literach, a Wodzik wpisuje całe słowo, także bez klikania. Darmowa klawiatura ekranowa dla Windows 11, po polsku i angielsku.">
+<meta property="og:description" content="Klawiatura ekranowa dla Windows 11 dla osób, którym trudno pisać na zwykłej klawiaturze. Przeciągasz kursor przez litery, a Wodzik wpisuje całe słowo.">
 <meta property="og:image" content="https://wodzik.app/zrzuty/mist-00-hero.png">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">
+[{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Wodzik",
+  "alternateName": "Wodzik – klawiatura ekranowa",
+  "url": "https://wodzik.app/",
+  "inLanguage": "pl"
+}, {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Wodzik",
+  "description": "Klawiatura ekranowa dla Windows 11 dla osób, którym trudno pisać na zwykłej klawiaturze. Przeciągasz kursor przez litery, a Wodzik wpisuje całe słowo.",
+  "url": "https://wodzik.app/",
+  "image": "https://wodzik.app/zrzuty/mist-00-hero.png",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Klawiatura ekranowa",
+  "operatingSystem": "Windows 11",
+  "inLanguage": ["pl", "en"],
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}
+}]
+</script>
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=df1dffed2b">
-<script src="main.js?v=2b3e783d74" defer></script>
+<link rel="stylesheet" href="style.css?v=04a1328b77">
+<script src="main.js?v=41346c675a" defer></script>
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -22,23 +52,24 @@
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#tresc" aria-label="Wodzik, początek strony">
-      <img src="logo.svg" alt="" width="32" height="32">Wodzik <span class="badge">v0.9</span>
+      <img src="logo.svg" alt="" width="32" height="32">Wodzik <span class="badge">v0.12</span>
     </a>
     <nav class="nav" id="menu" aria-label="Sekcje strony">
-      <a href="#dostepnosc">Bez klikania</a>
-      <a href="#sposoby">Swipe i T9</a>
-      <a href="#podpowiedzi">Podpowiedzi</a>
+      <a href="#swipe">Swipe</a>
+      <a href="#t9">T9</a>
+      <a href="#dostepnosc">Autoklik</a>
+      <a href="#nauka">Nauka</a>
       <a href="#skroty">Skróty</a>
       <a href="#kod">Programowanie</a>
       <a href="#prywatnosc">Prywatność</a>
-      <a href="#pytania">Pytania</a>
+      <a href="#pytania">FAQ</a>
       <a class="nav-contact" href="#kontakt">Kontakt</a>
     </nav>
     <div class="top-actions">
       <a class="coffee" href="https://buycoffee.to/wodzik" target="_blank" rel="noopener"><img src="buycoffee.png" width="351" height="92" alt="Postaw kawę na buycoffee.to"></a>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu">
-        <svg class="icon when-closed" aria-hidden="true"><use href="icons.svg?v=602ebe4afe#menu"/></svg>
-        <svg class="icon when-open" aria-hidden="true"><use href="icons.svg?v=602ebe4afe#x"/></svg>
+        <svg class="icon when-closed" aria-hidden="true"><use href="icons.svg?v=f48631adff#menu"/></svg>
+        <svg class="icon when-open" aria-hidden="true"><use href="icons.svg?v=f48631adff#x"/></svg>
       </button>
     </div>
   </div>
@@ -50,12 +81,16 @@
   <div class="wrap hero-grid">
     <div class="hero-text">
       <h1>Jedno słowo.<br><span>Jeden ruch.</span></h1>
-      <p>Prowadzisz kursor po literach, a Wodzik wpisuje całe słowo. Możesz przy tym nie kliknąć ani razu.</p>
+      <p>Klawiatura ekranowa dla osób, którym trudno pisać na zwykłej klawiaturze. Przeciągasz kursor przez litery, a Wodzik wpisuje całe słowo.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#kontakt"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=602ebe4afe#mail"/></svg>Napisz do mnie</a>
-        <a class="btn btn-ghost" href="#dostepnosc">Zobacz, jak to działa</a>
+        <a class="btn btn-primary" href="#kontakt"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=f48631adff#mail"/></svg>Napisz do mnie</a>
+        <a class="btn btn-ghost" href="#swipe">Jak to działa</a>
       </div>
-      <p class="plain">Klawiatura ekranowa dla Windows 11. Za darmo, bez reklam i bez internetu.</p>
+      <ul class="pills" aria-label="W skrócie">
+        <li><svg class="icon" aria-hidden="true"><use href="icons.svg?v=f48631adff#check"/></svg>Za darmo</li>
+        <li><svg class="icon" aria-hidden="true"><use href="icons.svg?v=f48631adff#sparkles"/></svg>Uczy się Ciebie</li>
+        <li><svg class="icon" aria-hidden="true"><use href="icons.svg?v=f48631adff#wifi-off"/></svg>Bez internetu</li>
+      </ul>
     </div>
     <svg class="swipe" viewBox="-4 -4 1088 352" role="img" aria-label="Klawiatura, na której kursor jednym ruchem przechodzi po literach słowa „pisz”.">
       <defs>
@@ -85,108 +120,97 @@
   </div>
 </section>
 
+<section class="section" id="swipe">
+  <div class="wrap">
+    <div class="head">
+      <h2>Przeciągnij przez litery</h2>
+      <p>Przytrzymaj lewy przycisk myszy na pierwszej literze, przeprowadź kursor przez kolejne i puść na ostatniej. Gdy Wodzik odczyta inne słowo, właściwe zwykle czeka w pasku nad literami.</p>
+    </div>
+    <div class="deck">
+      <div class="frame">
+          <video class="film" data-film="swipe" muted loop playsinline preload="none" width="1600" height="544"
+            poster="filmy/mist-swipe.png"
+            aria-label="Kursor przeciąga się przez litery p, r, o, s, z, e; za nim rysuje się ślad, w pasku pojawiają się odczyty, a po puszczeniu przycisku wpisuje się „proszę”."></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="t9">
+  <div class="wrap">
+    <div class="head">
+      <h2>Dziewięć dużych pól</h2>
+      <p>W tryb T9 przełączysz się, gdy w małe klawisze trudno trafić. Litery są zebrane po kilka na jednym polu, jak w telefonie z klawiszami. Klikasz każde pole raz, a Wodzik sam dobiera słowo. Po polach możesz też przeciągać kursor.</p>
+    </div>
+    <div class="deck">
+      <div class="frame t9">
+          <video class="film" data-film="t9" muted loop playsinline preload="none" width="1600" height="722"
+            poster="filmy/mist-t9.png"
+            aria-label="Kursor klika kolejne pola T9, a słowo w podglądzie zmienia się, aż wychodzi „zobaczymy”."></video>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="dostepnosc">
   <div class="wrap">
     <div class="head">
-      <h2>Możesz nie klikać wcale</h2>
-      <p>Wystarczy prowadzić kursor i zatrzymywać go tam, gdzie trzeba. Włączysz to w Ustawienia → Dostępność.</p>
-      <div class="tabs" role="tablist" aria-label="Pisanie bez klikania">
-        <button type="button" role="tab" id="tab-postoj" aria-controls="dwell-swipe" aria-selected="true">Całe słowa</button>
-        <button type="button" role="tab" id="tab-autoklik" aria-controls="dwell-autoklik" aria-selected="false" tabindex="-1">Litera po literze</button>
+      <h2>Gdy trzymanie przycisku męczy</h2>
+      <p>Obie opcje włączysz w Ustawienia → Dostępność.</p>
+      <div class="tabs" role="tablist" aria-label="Pisanie bez trzymania przycisku">
+        <button type="button" role="tab" id="tab-postoj" aria-controls="dwell-swipe" aria-selected="true">Swipe postojem</button>
+        <button type="button" role="tab" id="tab-autoklik" aria-controls="dwell-autoklik" aria-selected="false" tabindex="-1">Autoklik</button>
       </div>
     </div>
     <div class="deck">
       <div role="tabpanel" id="dwell-swipe" aria-labelledby="tab-postoj">
         <div class="mode-head">
           <div>
-            <h3>Całe słowo, dwa postoje</h3>
-            <p>Zatrzymaj kursor na pierwszej literze, aż się zapali. Przejedź po kolejnych i zatrzymaj się na ostatniej. Ręka może zadrżeć albo zawahać się po drodze. W testach Wodzik odczytuje dobrze około 9 słów na 10, a pozostałe zwykle czekają w pasku nad literami.</p>
+            <h3>Swipe postojem</h3>
+            <p>Zatrzymaj kursor na pierwszej literze, aż się zapali, przeprowadź go przez kolejne i zatrzymaj na ostatniej. Przycisku nie trzymasz wcale.</p>
           </div>
         </div>
         <div class="frame">
-          <picture>
-            <source srcset="zrzuty/graphite-15-swipe-postojem.png" media="(prefers-color-scheme: dark)">
-            <img src="zrzuty/mist-15-swipe-postojem.png" width="2000" height="680" loading="lazy"
-            alt="Swipe zatrzymaniem słowa „dnia”: zapalona litera d, ślad przez n i i, na literze a kurczy się wypełnienie odliczające koniec.">
-          </picture>
+          <video class="film" data-film="postoj" muted loop playsinline preload="none" width="1600" height="544"
+            poster="filmy/mist-postoj.png"
+            aria-label="Kursor zatrzymuje się na literze d, aż się zapali, przechodzi bez wciśniętego przycisku przez n i i, zatrzymuje się na a i wpisuje się „dnia”."></video>
         </div>
       </div>
       <div role="tabpanel" id="dwell-autoklik" aria-labelledby="tab-autoklik" hidden>
         <div class="mode-head">
           <div>
-            <h3>Klawisz klika się sam</h3>
-            <p>Zatrzymaj kursor na literze, a pasek na dole klawisza zacznie się wypełniać. Gdy dojdzie do końca, litera jest wpisana. Druga taka sama pojawi się dopiero, gdy zjedziesz z klawisza, więc drżenie ręki niczego nie dopisze. Czas postoju ustawisz od 0,3 do 2 sekund.</p>
+            <h3>Autoklik</h3>
+            <p>Zatrzymaj kursor na klawiszu, a po chwili litera się wpisze. Czas ustawisz od 0,3 do 2 sekund. Gdy ręka drży na klawiszu, litera nie wpisze się drugi raz.</p>
           </div>
         </div>
         <div class="frame">
-          <picture>
-            <source srcset="zrzuty/graphite-14-autoklik.png" media="(prefers-color-scheme: dark)">
-            <img src="zrzuty/mist-14-autoklik.png" width="2000" height="680" loading="lazy"
-            alt="Autoklik: kursor stoi na klawiszu r, pasek na jego dole wypełnił się do połowy; wpisane „dzień dob” i podpowiedzi dobry, dobrze.">
-          </picture>
+          <video class="film" data-film="autoklik" muted loop playsinline preload="none" width="1600" height="544"
+            poster="filmy/mist-autoklik.png"
+            aria-label="Kursor zatrzymuje się na literze r: pasek na dole klawisza wypełnia się i litera się wpisuje. Potem zatrzymuje się na podpowiedzi „dobry” i słowo się kończy."></video>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="sposoby">
+<section class="section" id="nauka">
   <div class="wrap">
     <div class="head">
-      <h2>Trzy klawiatury w jednej</h2>
-      <p>T9 i tryb kodu włączysz w Ustawienia → Pisanie. Potem zmieniasz klawiaturę w menu na górnym pasku.</p>
-      <div class="tabs" role="tablist" aria-label="Rodzaj klawiatury">
-        <button type="button" role="tab" id="tab-qwerty" aria-controls="mode-qwerty" aria-selected="true">Zwykła</button>
-        <button type="button" role="tab" id="tab-t9" aria-controls="mode-t9" aria-selected="false" tabindex="-1">T9</button>
-        <button type="button" role="tab" id="tab-kod" aria-controls="mode-kod" aria-selected="false" tabindex="-1">Do kodu</button>
-      </div>
+      <h2>Uczy się, jak piszesz</h2>
     </div>
-    <div class="deck">
-      <div role="tabpanel" id="mode-qwerty" aria-labelledby="tab-qwerty">
-        <div class="mode-head">
-          <div>
-            <h3>Klikaj albo przeciągaj</h3>
-            <p>Możesz klikać litery albo przejechać po nich z wciśniętym przyciskiem myszy. Klawiatura Windows też to potrafi, ale tylko dotykiem. Tu wystarczy myszka.</p>
-          </div>
-        </div>
-        <div class="frame">
-          <picture>
-            <source srcset="zrzuty/graphite-02-swipe.png" media="(prefers-color-scheme: dark)">
-            <img src="zrzuty/mist-02-swipe.png" width="2000" height="680" loading="lazy"
-            alt="Ślad gestu swipe przez litery słowa „proszę”; w pasku inne odczyty gestu: prozę, poroże, protezę.">
-          </picture>
-        </div>
-      </div>
-      <div role="tabpanel" id="mode-t9" aria-labelledby="tab-t9" hidden>
-        <div class="mode-head">
-          <div>
-            <h3>Jak w telefonie z klawiszami</h3>
-            <p>Dziewięć dużych pól zamiast kilkudziesięciu małych klawiszy, więc łatwiej trafić. Klikasz pole z literą, a Wodzik zgaduje słowo.</p>
-          </div>
-        </div>
-        <div class="frame t9">
-          <picture>
-            <source srcset="zrzuty/graphite-06-t9.png" media="(prefers-color-scheme: dark)">
-            <img src="zrzuty/mist-06-t9.png" width="1582" height="680" loading="lazy"
-            alt="Wodzik w trybie T9: dziewięć dużych pól liter i podpowiedzi zobaczyć, zobaczymy, zobaczysz.">
-          </picture>
-        </div>
-      </div>
-      <div role="tabpanel" id="mode-kod" aria-labelledby="tab-kod" hidden>
-        <div class="mode-head">
-          <div>
-            <h3>Symbole nad literami</h3>
-            <p>Nawiasy i operatory są od razu widoczne, a autokorekta nie rusza kodu. <a href="#kod">Zobacz, co jeszcze potrafi</a></p>
-          </div>
-        </div>
-        <div class="frame">
-          <picture>
-            <source srcset="zrzuty/graphite-07-kod.png" media="(prefers-color-scheme: dark)">
-            <img src="zrzuty/mist-07-kod.png" width="2000" height="804" loading="lazy"
-            alt="Tryb programisty: rząd symboli nad literami i podpowiedzi return, replace, reversed.">
-          </picture>
-        </div>
-      </div>
+    <div class="grid4 three">
+      <article class="card cap">
+        <h3>Twoja ręka</h3>
+        <p>Jeśli celujesz obok klawiszy albo kończysz ruch za wcześnie, Wodzik po około 30 słowach zaczyna to uwzględniać.</p>
+      </article>
+      <article class="card cap">
+        <h3>Twoje słowa</h3>
+        <p>Nazwisko czy słowo z Twojej branży wpisz dwa razy, a pojawi się w podpowiedziach.</p>
+      </article>
+      <article class="card cap">
+        <h3>Twoje zdania</h3>
+        <p>Wodzik zapamiętuje, które słowa piszesz po sobie, i podsuwa je w tej kolejności.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -194,24 +218,20 @@
 <section class="section" id="podpowiedzi">
   <div class="wrap">
     <div class="head">
-      <h2>Nie musisz pisać do końca</h2>
-      <p>W testach na codziennych zdaniach podpowiedzi oszczędziły ponad połowę kliknięć.</p>
+      <h2>Podpowiedzi</h2>
+      <p>W teście na codziennych zdaniach podpowiedzi oszczędziły ponad połowę kliknięć.</p>
     </div>
-    <div class="grid4">
+    <div class="grid4 three">
       <article class="card cap">
-        <h3>Ogonki dopisze sam</h3>
-        <p>Wpisujesz „pozno”, dostajesz „późno”.</p>
+        <h3>Autokorekta</h3>
+        <p>Gdy trafisz w sąsiedni klawisz, Wodzik poprawi słowo po spacji.</p>
       </article>
       <article class="card cap">
-        <h3>Podsuwa następne słowo</h3>
-        <p>Po „dzień” od razu pokaże „dobry”.</p>
+        <h3>Następne słowo</h3>
+        <p>Po „dzień” pokaże „dobry”.</p>
       </article>
       <article class="card cap">
-        <h3>Zapamiętuje Twoje słowa</h3>
-        <p>Nazwisko albo żargon wystarczy wpisać dwa razy. Potem będzie w podpowiedziach.</p>
-      </article>
-      <article class="card cap">
-        <h3>Zna emoji po polsku</h3>
+        <h3>Emoji po polsku</h3>
         <p>Wpisz „kawa” i wybierz ☕.</p>
       </article>
     </div>
@@ -221,17 +241,84 @@
 <section class="section" id="poprawianie">
   <div class="wrap">
     <div class="head">
-      <h2>Literówka pięć słów temu?</h2>
-      <p>Kliknij tekst na górnym pasku, wskaż słowo i wybierz właściwe. Wodzik podmieni je i wróci na koniec zdania.</p>
+      <h2>Popraw słowo, które już się wpisało</h2>
+      <p>Kliknij tekst na górnym pasku, wskaż słowo i wybierz właściwe. Wodzik zamieni je w tekście i wróci na koniec zdania.</p>
     </div>
     <div class="deck">
       <div class="frame">
-          <picture>
-            <source srcset="zrzuty/graphite-16-poprawianie.png" media="(prefers-color-scheme: dark)">
-            <img src="zrzuty/mist-16-poprawianie.png" width="2000" height="680" loading="lazy"
-            alt="Poprawianie pomyłki „morze” w zdaniu „jutro rano morze będzie ładna pogoda”: w pasku jako pierwsze może, dalej morzem, możesz, możemy oraz przyciski Wpisz od nowa i Usuń.">
-          </picture>
+          <video class="film" data-film="poprawianie" muted loop playsinline preload="none" width="1600" height="544"
+            poster="filmy/mist-poprawianie.png"
+            aria-label="Kursor klika tekst na górnym pasku, wybiera słowo „morze”, potem „może”, i zdanie się poprawia."></video>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="nurek">
+  <div class="wrap">
+    <div class="head">
+      <h2>Nie zasłania tekstu</h2>
+      <p>Włącz tryb nurka na górnym pasku. Gdy odsuniesz kursor, klawiatura zmienia się w małą ikonkę. Najedź na nią, a klawiatura wróci na swoje miejsce.</p>
+    </div>
+    <div class="deck">
+      <div class="frame">
+        <video class="film" data-film="nurek" muted loop playsinline preload="none" width="1600" height="646"
+            poster="filmy/mist-nurek.png"
+            aria-label="Kursor wychodzi z klawiatury: chowa się ona w małą ikonkę i odsłania tekst listu. Po zatrzymaniu kursora na ikonce klawiatura wraca."></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skroty">
+  <div class="wrap split">
+    <div>
+      <h2>Skróty jednym kliknięciem</h2>
+      <p class="lead">Obok liter masz panel z przyciskami do kopiowania, głośności czy przełączania okien. Około 70 gotowych skrótów wybierzesz z listy, możesz też dodać własne.</p>
+    </div>
+    <div class="window cap">
+      <picture>
+        <source srcset="zrzuty/graphite-11-ustawienia-panel-skrotow.png" media="(prefers-color-scheme: dark)">
+        <img src="zrzuty/mist-11-ustawienia-panel-skrotow.png" width="1880" height="1320" loading="lazy"
+        alt="Strona ustawień Panel skrótów: wybór grupy, podgląd przycisków grupy Podstawowa (cofnij, kopiuj, wklej, szukaj, strzałki) i przyciski Dodaj w tym rzędzie oraz Dodaj w nowym rzędzie.">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="makra">
+  <div class="wrap">
+    <div class="head">
+      <h2>Makra pod Fn</h2>
+      <p>Tekst, który często wpisujesz, na przykład podpis, adres albo e-mail, zapisz jako makro i przypisz do klawisza. Po kliknięciu Fn klawisze pokazują nazwy makr, a jedno kliknięcie wpisuje całość. Makro może też wcisnąć Enter albo skrót, na przykład zapisać i zamknąć plik. Makra dodasz w Ustawienia → Makra.</p>
+    </div>
+    <div class="deck">
+      <div class="frame">
+        <picture>
+          <source srcset="zrzuty/graphite-09-makra.png" media="(prefers-color-scheme: dark)">
+          <img src="zrzuty/mist-09-makra.png" width="2002" height="680" loading="lazy"
+          alt="Włączony Fn: w górnym rzędzie F1 do F12, na klawiszach a, s, d, p i m nazwy makr (Adres, Zapisz i zamknij, Powitanie, Pozdrowienia, E-mail), obok lista makr.">
+        </picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="zaznacz-tytul">
+  <div class="panel cap">
+    <div class="head" style="margin-bottom: 0">
+      <h2 id="zaznacz-tytul">Przyciski przy zaznaczonym tekście</h2>
+      <p>Zaznacz tekst, a nad nim pojawią się Kopiuj, Wytnij, Usuń, nawiasy i cudzysłów.</p>
+    </div>
+    <div class="select-demo cap">
+      <div class="bubble" aria-hidden="true">
+        <span><svg class="icon"><use href="icons.svg?v=f48631adff#copy"/></svg>Kopiuj</span>
+        <span><svg class="icon"><use href="icons.svg?v=f48631adff#scissors"/></svg>Wytnij</span>
+        <span><svg class="icon"><use href="icons.svg?v=f48631adff#trash-2"/></svg>Usuń</span>
+        <span>( )</span>
+        <span>„ ”</span>
+      </div>
+      <blockquote>Widzimy się <mark>jutro o dziesiątej</mark> pod kinem.</blockquote>
     </div>
   </div>
 </section>
@@ -239,34 +326,18 @@
 <section class="section" id="klawisze">
   <div class="wrap">
     <div class="head">
-      <h2>Kilka przydatnych drobiazgów</h2>
+      <h2>Mniejsze ułatwienia</h2>
       <div class="tabs" role="tablist" aria-label="Drobne ułatwienia">
-        <button type="button" role="tab" id="tab-nurek" aria-controls="keys-nurek" aria-selected="true">Tryb nurka</button>
-        <button type="button" role="tab" id="tab-ctrl" aria-controls="keys-ctrl" aria-selected="false" tabindex="-1">Skróty</button>
+        <button type="button" role="tab" id="tab-ctrl" aria-controls="keys-ctrl" aria-selected="true">Skróty</button>
         <button type="button" role="tab" id="tab-cyfry" aria-controls="keys-cyfry" aria-selected="false" tabindex="-1">Cyfry</button>
       </div>
     </div>
     <div class="deck">
-      <div role="tabpanel" id="keys-nurek" aria-labelledby="tab-nurek">
-        <div class="mode-head">
-          <div>
-            <h3>Gdy zasłania, daje nurka</h3>
-            <p>Włącz tryb nurka na górnym pasku. Gdy odsuniesz kursor, klawiatura schowa się w małą ikonkę i odsłoni tekst. Najedź na ikonkę, a wróci w to samo miejsce.</p>
-          </div>
-        </div>
-        <div class="frame">
-          <picture>
-            <source srcset="zrzuty/graphite-19-nurek.png" media="(prefers-color-scheme: dark)">
-            <img src="zrzuty/mist-19-nurek.png" width="2000" height="808" loading="lazy"
-            alt="Klawiatura zanurzona: tekst listu widać w miejscu, gdzie była, a nad jej prawym rogiem okrągła ikonka z pierścieniem, który wypełnia się, gdy kursor na niej spoczywa.">
-          </picture>
-        </div>
-      </div>
-      <div role="tabpanel" id="keys-ctrl" aria-labelledby="tab-ctrl" hidden>
+      <div role="tabpanel" id="keys-ctrl" aria-labelledby="tab-ctrl">
         <div class="mode-head">
           <div>
             <h3>Skróty są podpisane</h3>
-            <p>Włącz Ctrl, a na C pojawi się „Kopiuj”, na V „Wklej”, na Z „Cofnij”. Nie musisz ich pamiętać. Z klawiszem Win jest tak samo.</p>
+            <p>Po włączeniu Ctrl na klawiszach widać, co robią: C kopiuje, V wkleja, Z cofa. Z klawiszem Win jest tak samo.</p>
           </div>
         </div>
         <div class="frame">
@@ -280,8 +351,8 @@
       <div role="tabpanel" id="keys-cyfry" aria-labelledby="tab-cyfry" hidden>
         <div class="mode-head">
           <div>
-            <h3>Cyfry zawsze na wierzchu</h3>
-            <p>Rząd cyfr nad literami włączysz w ustawieniach. Przytrzymaj cyfrę, a wpiszesz znak nad nią, na przykład ! albo @.</p>
+            <h3>Rząd cyfr</h3>
+            <p>Włączysz go w ustawieniach. Przytrzymaj cyfrę, a wpiszesz znak nad nią, na przykład ! albo @.</p>
           </div>
         </div>
         <div class="frame">
@@ -298,48 +369,12 @@
 
 <section class="wrap" aria-labelledby="spacja-tytul">
   <div class="panel cap">
-    <h2 id="spacja-tytul">Spacja to też Backspace i Enter</h2>
-    <p class="lead">Przeciągnij ją w lewo, żeby skasować, albo w prawo, żeby wcisnąć Enter. To największy klawisz, więc łatwo w niego trafić. Im dalej w lewo, tym więcej słów zniknie. Włączysz to w Ustawienia → Pisanie.</p>
-    <div class="spacebar" aria-hidden="true">
-      <div class="side left"><svg class="icon"><use href="icons.svg?v=602ebe4afe#arrow-left"/></svg><div><b>⌫ 2 słowa</b><small>w lewo: kasowanie</small></div></div>
-      <div class="mid">Spacja<small>kliknięcie</small></div>
-      <div class="side right"><svg class="icon"><use href="icons.svg?v=602ebe4afe#arrow-right"/></svg><div><b>Enter ↵</b><small>w prawo: Enter</small></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="skroty">
-  <div class="wrap split">
-    <div>
-      <h2>Skróty na jedno kliknięcie</h2>
-      <p class="lead">Obok liter masz panel na to, czego używasz najczęściej: głośność, kopiowanie, przełączanie okien, mikrofon w Teams. Gotowych skrótów jest około 70, możesz też dodać własne.</p>
-      <p class="lead">Dłuższe rzeczy zrobi makro, na przykład wpisze powitanie z Twoim podpisem.</p>
-    </div>
-    <div class="window cap">
-      <picture>
-        <source srcset="zrzuty/graphite-11-ustawienia-panel-skrotow.png" media="(prefers-color-scheme: dark)">
-        <img src="zrzuty/mist-11-ustawienia-panel-skrotow.png" width="1880" height="1320" loading="lazy"
-        alt="Strona ustawień Panel skrótów: wybór grupy, podgląd przycisków multimediów i przyciski Dodaj w tym rzędzie oraz Dodaj w nowym rzędzie.">
-      </picture>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" aria-labelledby="zaznacz-tytul">
-  <div class="panel cap">
-    <div class="head" style="margin-bottom: 0">
-      <h2 id="zaznacz-tytul">Zaznacz, a przyciski same się pokażą</h2>
-      <p>Skopiujesz, wytniesz albo weźmiesz tekst w cudzysłów bez szukania skrótów.</p>
-    </div>
-    <div class="select-demo cap">
-      <div class="bubble" aria-hidden="true">
-        <span><svg class="icon"><use href="icons.svg?v=602ebe4afe#copy"/></svg>Kopiuj</span>
-        <span><svg class="icon"><use href="icons.svg?v=602ebe4afe#scissors"/></svg>Wytnij</span>
-        <span><svg class="icon"><use href="icons.svg?v=602ebe4afe#trash-2"/></svg>Usuń</span>
-        <span>( )</span>
-        <span>„ ”</span>
-      </div>
-      <blockquote>Widzimy się <mark>jutro o dziesiątej</mark> pod kinem.</blockquote>
+    <h2 id="spacja-tytul">Spacja kasuje i wciska Enter</h2>
+    <p class="lead">Przeciągnij spację w lewo, a skasujesz ostatnie słowa, w prawo, a wciśniesz Enter. W spację łatwo trafić, bo to największy klawisz. Gesty włączysz w Ustawienia → Pisanie.</p>
+    <div class="frame">
+      <video class="film" data-film="spacja" muted loop playsinline preload="none" width="1600" height="544"
+            poster="filmy/mist-spacja.png"
+            aria-label="Kursor przeciąga spację w lewo: klawisz pokazuje 1 słowo, potem 2 słowa, i po puszczeniu znikają „to jutro”."></video>
     </div>
   </div>
 </section>
@@ -349,7 +384,7 @@
     <div class="dark-head">
       <div>
         <h2>Kod też napiszesz myszką</h2>
-        <p class="lead">Podpowiedzi znają słowa kluczowe i Twoje nazwy. Komentarze piszesz normalnie, po polsku.</p>
+        <p class="lead">Podpowiedzi znają słowa kluczowe języka i nazwy z Twojego kodu. Komentarze piszesz po polsku.</p>
       </div>
       <ul class="langs" aria-label="Języki programowania">
         <li>Python</li><li>JS / TS</li><li>Java</li><li>C#</li><li>C / C++</li><li>SQL</li><li>HTML / CSS</li><li>Shell</li>
@@ -371,8 +406,8 @@
 <section class="section" id="wyglad">
   <div class="wrap split">
     <div>
-      <h2>Duża, mała, jasna, ciemna</h2>
-      <p class="lead">Pociągnij za róg, a klawisze urosną razem z oknem. Motywów jest dziewięć, także wysoki kontrast. Funkcje, których nie potrzebujesz, w większości wyłączysz.</p>
+      <h2>Rozmiar i motyw</h2>
+      <p class="lead">Pociągnij okno za róg, a klawisze urosną razem z nim. Do wyboru masz dziewięć motywów, w tym wysoki kontrast.</p>
     </div>
     <div class="window cap">
       <picture>
@@ -385,23 +420,33 @@
 </section>
 
 <section class="section" id="prywatnosc">
-  <div class="wrap">
-    <div class="head">
-      <h2>Widzi, co piszesz. Nikomu nie powie.</h2>
-      <p>Wodzik nie łączy się z internetem, więc nie ma jak niczego wysłać.</p>
+  <div class="wrap split">
+    <div>
+      <h2>Prywatność</h2>
+      <p class="lead">Wodzik nie łączy się z internetem. Twoje słowa zostają na Twoim komputerze, zaszyfrowane kluczem Twojego konta Windows.</p>
+      <p>Kliknij kapelusz z okularami na górnym pasku, a Wodzik włączy tryb prywatny: przestanie podpowiadać, poprawiać i zapamiętywać to, co piszesz. W pasku podpowiedzi zobaczysz wtedy, że tryb działa. Programy, w których ma tak być zawsze, dodasz w Ustawienia → Prywatność.</p>
     </div>
+    <div class="frame">
+      <picture>
+        <source srcset="zrzuty/graphite-21-tryb-prywatny.png" media="(prefers-color-scheme: dark)">
+        <img src="zrzuty/mist-21-tryb-prywatny.png" width="2002" height="680" loading="lazy"
+        alt="Wodzik w trybie prywatnym: podświetlony kapelusz z okularami na górnym pasku, a w pasku podpowiedzi napis „Tryb prywatny – bez podpowiedzi i zapisywania słów”.">
+      </picture>
+    </div>
+  </div>
+  <div class="wrap">
     <div class="grid4 three">
       <article class="card cap">
-        <h3>Hasła zostawia w spokoju</h3>
-        <p>W polach haseł niczego nie podpowiada ani nie zapamiętuje. Gdy program nie oznaczy takiego pola, włącz tryb prywatny na górnym pasku.</p>
+        <h3>Nie zapamiętuje haseł</h3>
+        <p>W polach haseł niczego nie podpowiada ani nie zapamiętuje. Gdy program nie oznaczy takiego pola, włącz tryb prywatny.</p>
       </article>
       <article class="card cap">
-        <h3>Dane są zaszyfrowane</h3>
-        <p>Twoje słowa i makra leżą tylko na Twoim komputerze, zaszyfrowane dla Twojego konta Windows.</p>
+        <h3>Menedżery haseł wykluczone</h3>
+        <p>W KeePass, 1Password i Bitwardenie Wodzik od początku działa jak w trybie prywatnym. Inne programy dopiszesz w ustawieniach.</p>
       </article>
       <article class="card cap">
         <h3>Kod będzie otwarty</h3>
-        <p>Każdy sprawdzi, co program naprawdę robi.</p>
+        <p>Opublikuję go na licencji GNU GPL 3. W kodzie sprawdzisz, co Wodzik odczytuje, co zapisuje i że nie łączy się z internetem.</p>
       </article>
     </div>
     <div class="reads cap">
@@ -425,7 +470,7 @@
     <p>Chcesz sprawdzić Wodzika wcześniej albo czegoś Ci w nim brakuje? Napisz do mnie. Jeśli chcesz pomóc mi go rozwijać, możesz postawić kawę.</p>
     <div class="actions">
       <a class="btn btn-primary btn-big" id="mail" data-user="hello" data-domain="wodzik.app" data-subject="Wodzik"
-         href="#kontakt"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=602ebe4afe#mail"/></svg>Napisz do mnie</a>
+         href="#kontakt"><svg class="icon" aria-hidden="true"><use href="icons.svg?v=f48631adff#mail"/></svg>Napisz do mnie</a>
       <a class="coffee" href="https://buycoffee.to/wodzik" target="_blank" rel="noopener"><img src="buycoffee.png" width="351" height="92" alt="Postaw kawę na buycoffee.to"></a>
     </div>
     <small id="mail-text">hello [małpa] wodzik.app</small>
@@ -438,7 +483,7 @@
     <div class="faq">
       <details class="cap">
         <summary>Dla kogo jest Wodzik?</summary>
-        <p>Przede wszystkim dla osób, którym trudno pisać na zwykłej klawiaturze. Przyda się też każdemu, kto woli myszkę.</p>
+        <p>Dla osób, którym trudno pisać na zwykłej klawiaturze, i dla tych, którzy wolą pisać myszką.</p>
       </details>
       <details class="cap">
         <summary>Ile kosztuje?</summary>
@@ -454,11 +499,11 @@
       </details>
       <details class="cap">
         <summary>Jak przenieść swoje słowa na inny komputer?</summary>
-        <p>W Ustawienia → Prywatność wybierz „Eksportuj do pliku”, a na drugim komputerze „Importuj z pliku”. Ten plik nie jest zaszyfrowany, więc potem go usuń.</p>
+        <p>W Ustawienia → Prywatność wybierz „Eksportuj do pliku”, a na drugim komputerze „Importuj z pliku”. Plik możesz zabezpieczyć hasłem, a po przeniesieniu i tak go usuń.</p>
       </details>
       <details class="cap">
         <summary>Czego Wodzik nie potrafi?</summary>
-        <p>Nie pisze w programach uruchomionych jako administrator. T9 nie wpisze słowa spoza słownika, chyba że litera po literze. Nie aktualizuje się też sam: nową wersję trzeba pobrać ze strony.</p>
+        <p>Nie pisze w programach uruchomionych jako administrator. T9 nie wpisze słowa spoza słownika, chyba że litera po literze. Nowej wersji nie pobiera sam, pobierzesz ją ze strony.</p>
       </details>
     </div>
   </div>
@@ -468,9 +513,9 @@
 
 <footer class="foot-bar">
   <div class="wrap">
-    <a class="brand" href="#tresc"><img src="logo.svg" alt="" width="28" height="28">Wodzik 0.9</a>
+    <a class="brand" href="#tresc"><img src="logo.svg" alt="" width="28" height="28">Wodzik 0.12</a>
     <nav aria-label="Linki">
-      <a href="#dostepnosc">Bez klikania</a>
+      <a href="#dostepnosc">Autoklik</a>
       <a href="#prywatnosc">Prywatność</a>
       <a href="dane-osobowe.html">Dane osobowe</a>
       <a href="#kontakt">Kontakt</a>

@@ -54,3 +54,31 @@ for (const list of document.querySelectorAll('[role="tablist"]')) {
     });
   });
 }
+
+// Films: the light or dark version as the page, played only while in view. With reduced motion asked
+// for, they wait for a click on their controls; without this script the poster (the last frame) shows.
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const films = [...document.querySelectorAll("video.film")];
+const inView = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting && !still.matches) target.play().catch(() => {});
+    else target.pause();
+  }
+}, { threshold: 0.4 });
+const load = () => {
+  const theme = dark.matches ? "graphite" : "mist";
+  for (const video of films) {
+    const stem = `filmy/${theme}-${video.dataset.film}`;
+    video.poster = `${stem}.png`;
+    video.replaceChildren(
+      Object.assign(document.createElement("source"), { src: `${stem}.webm`, type: "video/webm" }),
+      Object.assign(document.createElement("source"), { src: `${stem}.mp4`, type: "video/mp4" }));
+    video.controls = still.matches;
+    video.load();
+  }
+};
+load();
+dark.addEventListener("change", load);
+still.addEventListener("change", load);
+films.forEach((video) => inView.observe(video));

@@ -38,7 +38,7 @@
   "operatingSystem": "Windows 11",
   "inLanguage": ["pl", "en"],
   "isAccessibleForFree": true,
-  "softwareVersion": "0.13.0",
+  "softwareVersion": "0.16.0",
   "downloadUrl": "https://github.com/AdzikG/wodzik/releases/latest",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}
@@ -55,13 +55,14 @@
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#tresc" aria-label="Wodzik, początek strony">
-      <img src="logo.svg" alt="" width="32" height="32">Wodzik <span class="badge">v0.12</span>
+      <img src="logo.svg" alt="" width="32" height="32">Wodzik <span class="badge">v0.16</span>
     </a>
     <nav class="nav" id="menu" aria-label="Sekcje strony">
       <a href="#swipe">Swipe</a>
       <a href="#t9">T9</a>
       <a href="#dostepnosc">Autoklik</a>
       <a href="#nauka">Nauka</a>
+      <a href="#ster">Ster</a>
       <a href="#skroty">Skróty</a>
       <a href="#kod">Programowanie</a>
       <a href="#prywatnosc">Prywatność</a>
@@ -143,7 +144,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Dziewięć dużych pól</h2>
-      <p>W tryb T9 przełączysz się, gdy w małe klawisze trudno trafić. Litery są zebrane po kilka na jednym polu, jak w telefonie z klawiszami. Klikasz każde pole raz, a Wodzik sam dobiera słowo. Po polach możesz też przeciągać kursor.</p>
+      <p>W tryb T9 przełączysz się, gdy w małe klawisze trudno trafić. Litery są zebrane po kilka na jednym polu, jak w telefonie z klawiszami. Klikasz każde pole raz, a Wodzik sam dobiera słowo, także gdy czasem trafisz w pole obok. Po polach możesz też przeciągać kursor.</p>
     </div>
     <div class="deck">
       <div class="frame t9">
@@ -224,10 +225,14 @@
       <h2>Podpowiedzi</h2>
       <p>W teście na codziennych zdaniach podpowiedzi oszczędziły ponad połowę kliknięć.</p>
     </div>
-    <div class="grid4 three">
+    <div class="grid4">
       <article class="card cap">
-        <h3>Autokorekta</h3>
-        <p>Gdy trafisz w sąsiedni klawisz, Wodzik poprawi słowo po spacji.</p>
+        <h3>Polskie znaki</h3>
+        <p>Klikasz „wiem, ze”, a spacja zmienia to na „wiem, że”. Nie tak miało być? Backspace to cofa.</p>
+      </article>
+      <article class="card cap">
+        <h3>Pomyłki</h3>
+        <p>Gdy trafisz w sąsiedni klawisz, właściwe słowo zwykle i tak czeka w pasku.</p>
       </article>
       <article class="card cap">
         <h3>Następne słowo</h3>
@@ -252,6 +257,22 @@
           <video class="film" data-film="poprawianie" muted loop playsinline preload="none" width="1600" height="544"
             poster="filmy/mist-poprawianie.png"
             aria-label="Kursor klika tekst na górnym pasku, wybiera słowo „morze”, potem „może”, i zdanie się poprawia."></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ster">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ster przesuwa kursor i przewija</h2>
+      <p>Przytrzymaj gałkę obok spacji i odsuń mysz. W tekście kursor idzie po literach, a gdy odsuniesz dalej, po całych słowach. Poza polem tekstowym Ster przewija stronę.</p>
+    </div>
+    <div class="deck">
+      <div class="frame">
+          <video class="film" data-film="ster" muted loop playsinline preload="none" width="1600" height="678"
+            poster="filmy/mist-ster.png"
+            aria-label="Mysz przytrzymuje gałkę Steru i odsuwa się w lewo: kursor w zdaniu cofa się po słowach do „jutro”. Potem mysz rusza lekko w prawo i kursor idzie po literach na koniec tego słowa."></video>
       </div>
     </div>
   </div>
@@ -311,7 +332,7 @@
   <div class="panel cap">
     <div class="head" style="margin-bottom: 0">
       <h2 id="zaznacz-tytul">Przyciski przy zaznaczonym tekście</h2>
-      <p>Zaznacz tekst, a nad nim pojawią się Kopiuj, Wytnij, Usuń, nawiasy i cudzysłów.</p>
+      <p>Zaznacz tekst, a nad nim pojawią się Kopiuj, Wytnij, Usuń, nawiasy, cudzysłów i Aa, które zmienia wielkość liter.</p>
     </div>
     <div class="select-demo cap">
       <div class="bubble" aria-hidden="true">
@@ -320,6 +341,7 @@
         <span><svg class="icon"><use href="icons.svg?v=602ebe4afe#trash-2"/></svg>Usuń</span>
         <span>( )</span>
         <span>„ ”</span>
+        <span>Aa</span>
       </div>
       <blockquote>Widzimy się <mark>jutro o dziesiątej</mark> pod kinem.</blockquote>
     </div>
@@ -510,7 +532,7 @@
 
 <footer class="foot-bar">
   <div class="wrap">
-    <a class="brand" href="#tresc"><img src="logo.svg" alt="" width="28" height="28">Wodzik 0.12</a>
+    <a class="brand" href="#tresc"><img src="logo.svg" alt="" width="28" height="28">Wodzik 0.16</a>
     <nav aria-label="Linki">
       <a href="#dostepnosc">Autoklik</a>
       <a href="#prywatnosc">Prywatność</a>

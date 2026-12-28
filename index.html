@@ -15,6 +15,21 @@
 <meta property="og:title" content="Wodzik: klawiatura, która sięga do Ciebie">
 <meta property="og:description" content="Klawiatura dla osób, którym trudno pisać na zwykłej klawiaturze. Wersja na Windows 11 i na Androida.">
 <meta property="og:image" content="https://wodzik.app/podglad.png">
+<script>
+// Until 2026-12-28 the Windows page stood here: its sections are there now.
+if (["#swipe", "#t9", "#dostepnosc", "#nauka", "#podpowiedzi", "#poprawianie", "#ster", "#nurek", "#skroty", "#makra",
+     "#klawisze", "#kod", "#wyglad", "#prywatnosc", "#kontakt", "#pytania"].includes(location.hash)) location.replace("windows/" + location.hash);
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Wodzik",
+  "alternateName": "Wodzik – klawiatura na Windows i Androida",
+  "url": "https://wodzik.app/",
+  "inLanguage": "pl"
+}
+</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -141,10 +156,8 @@
     <span class="label">Windows 11</span>
     <h2>Wodzik na komputer</h2>
     <p>Klawiatura na ekranie, którą obsługujesz myszką. Przeciągasz kursor przez litery, a Wodzik wpisuje całe słowo.</p>
-    <div class="stage"><picture>
-      <source srcset="zrzuty/graphite-00-hero.png" media="(prefers-color-scheme: dark)">
-      <img class="win-shot" src="zrzuty/mist-00-hero.png" width="2000" height="680" alt="">
-    </picture></div>
+    <div class="stage"><video class="win-shot film" data-film="swipe" muted loop playsinline preload="none" width="1600" height="544"
+      poster="filmy/mist-swipe.png" aria-hidden="true"></video></div>
     <ul class="pills" aria-label="Najważniejsze">
       <li>Swipe</li><li>T9</li><li>Autoklik</li><li>Pisanie kodu</li>
     </ul>
@@ -212,6 +225,27 @@ const mail = document.getElementById("mail");
 const address = ["hello", "wodzik.app"].join("@");
 mail.href = `mailto:${address}?subject=Wodzik`;
 mail.textContent = address;
+
+// The film of the Windows door: light or dark as the page, played only while in view and when motion is welcome;
+// otherwise its last frame stands still.
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const film = document.querySelector("video.film");
+const load = () => {
+  const stem = `filmy/${dark.matches ? "graphite" : "mist"}-${film.dataset.film}`;
+  film.poster = `${stem}.png`;
+  film.replaceChildren(
+    Object.assign(document.createElement("source"), { src: `${stem}.webm`, type: "video/webm" }),
+    Object.assign(document.createElement("source"), { src: `${stem}.mp4`, type: "video/mp4" }));
+  film.load();
+};
+new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting && !still.matches) film.play().catch(() => {});
+  else film.pause();
+}, { threshold: 0.4 }).observe(film);
+load();
+dark.addEventListener("change", load);
+still.addEventListener("change", () => still.matches && film.pause());
 </script>
 </body>
 </html>

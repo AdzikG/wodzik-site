@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wodzik na Androida: klawiatura T9 i QWERTY</title>
+<link rel="canonical" href="https://wodzik.app/android/">
+<meta name="description" content="Klawiatura T9 i QWERTY na Androida, którą ustawisz tam, gdzie sięga Twój palec. Polskie podpowiedzi, bez internetu.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=5710b4a848">
+<style>
+/* Android: Noc, the theme the app starts with, whatever the system says: black, coral accent. */
+:root, :root:is(*) {
+  --bg: #000000; --surface: #14171c; --surface-2: #0b0d10; --surface-3: #20252d;
+  --text: #eef2f7; --muted: #b9c2cf; --faint: #8d97a6;
+  --primary: #ff8d66; --primary-text: #ff8d66; --primary-edge: #bd4018; --on-primary: #2a0c00;
+  --teal: #ff8d66; --teal-text: #ff8d66;
+  --edge: #303844; --shadow: rgba(0, 0, 0, .4); --header: rgba(0, 0, 0, .82);
+  color-scheme: dark;
+}
+/* the way back to the start page: an arrow before the logo, as on the Windows page */
+.lead-in { display: flex; align-items: center; gap: 12px; }
+.home { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 42px; height: 42px; border-radius: 12px;
+  color: var(--text); background: var(--surface); box-shadow: 0 2px 0 var(--edge); }
+.home:hover { color: var(--primary); }
+.home .icon { width: 20px; height: 20px; }
+.hero::before { background: color-mix(in srgb, #ff8d66 14%, transparent); }
+.hero::after { background: color-mix(in srgb, #7cc4ff 8%, transparent); }
+.status { margin-top: 4px; padding: 18px 20px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); font-size: 15px; color: var(--muted); }
+.status strong { color: var(--text); }
+.phone { justify-self: center; width: min(100%, 420px); padding: 14px; border-radius: 40px; background: #000; box-shadow: 0 0 0 8px #1b2436, 0 30px 60px rgba(0, 0, 0, .5); }
+.phone img { border-radius: 28px; }
+.card h3 { color: var(--text); }
+.card .icon { width: 28px; height: 28px; color: var(--primary); }
+.cards { padding-bottom: 64px; }
+.sides { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .sides { grid-template-columns: 5fr 7fr; gap: 64px; } }
+.sides h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 800; }
+.sides .lead { color: var(--muted); margin-top: 12px; font-size: 17px; }
+.phone.small { width: min(100%, 360px); }
+@media (min-width: 900px) { .sides > .phone { order: 0; } }
+.foot-bar { background: var(--surface-2); }
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="lead-in">
+      <a class="home" href="../" aria-label="Strona główna" title="Strona główna"><svg class="icon" aria-hidden="true"><use href="../icons.svg?v=602ebe4afe#arrow-left"/></svg></a>
+      <a class="brand" href="./" aria-label="Wodzik na Androida, początek strony"><img src="../logo.svg" alt="" width="32" height="32">Wodzik <span class="badge">Android</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="tresc">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Klawiatura<br><span>pod Twoją rękę.</span></h1>
+      <p>T9 i QWERTY na Androida, które ustawisz tak, jak Ci wygodnie. Trafisz obok klawisza? Nic nie szkodzi, Wodzik i tak zgadnie, o jakie słowo chodzi.</p>
+      <ul class="pills" aria-label="W skrócie">
+        <li><svg class="icon" aria-hidden="true"><use href="../icons.svg?v=602ebe4afe#check"/></svg>Za darmo</li>
+        <li><svg class="icon" aria-hidden="true"><use href="../icons.svg?v=602ebe4afe#wifi-off"/></svg>Bez internetu</li>
+        <li><svg class="icon" aria-hidden="true"><use href="../icons.svg?v=602ebe4afe#smile"/></svg>Android 7 i nowszy</li>
+      </ul>
+      <p class="status"><strong>Wodzik jest teraz w testach w Google Play.</strong> Chcesz spróbować przed innymi? Napisz do mnie: <a class="mail" href="#">hello [małpa] wodzik.app</a>.</p>
+    </div>
+    <div class="phone">
+      <img src="t9.png" width="1080" height="1140" alt="Klawiatura T9 w motywie Noc: wpisane „Mam kawę”, w pasku podpowiedzi „kawę”, „każe”, „ławę”, palec na polu def.">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="klawisze">
+  <div class="wrap sides">
+    <div class="phone small">
+      <img src="klawisze.png" width="1080" height="1440" loading="lazy" alt="Ustawienia klawiszy bocznych: po obu stronach liter po cztery klawisze, wybrany „Edycja tekstu”, pod nimi „Dotknięcie” i „Przytrzymanie”.">
+    </div>
+    <div>
+      <h2>Ty decydujesz, co robią klawisze</h2>
+      <p class="lead">Klawisze obok liter zamienisz na to, czego naprawdę używasz: jedno po dotknięciu, drugie po przytrzymaniu. Kasuj, Enter i 12# zostają zawsze, ale przestawisz je tam, gdzie łatwiej sięgnąć.</p>
+      <p class="lead">Często wpisujesz ten sam znak? Daj mu własny klawisz.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap cards">
+  <div class="grid4">
+    <article class="card cap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg><h3>W zasięgu palca</h3><p>Podnieś klawiaturę, zwęź ją albo przysuń do krawędzi, tam gdzie sięga Twój kciuk. Osobno dla pionu i poziomu.</p></article>
+    <article class="card cap"><svg class="icon" aria-hidden="true"><use href="../icons.svg?v=602ebe4afe#mouse-pointer-click"/></svg><h3>Dla drżącej ręki</h3><p>Gdy palec stuknie dwa razy, Wodzik weźmie to za jedno dotknięcie. Z czasem uczy się też, gdzie naprawdę trafiasz.</p></article>
+    <article class="card cap"><svg class="icon" aria-hidden="true"><use href="../icons.svg?v=602ebe4afe#sparkles"/></svg><h3>Model językowy</h3><p>Mały model AI, który działa w samym telefonie. Patrzy na wcześniejsze słowa i lepiej zgaduje następne. Na razie to eksperyment, włączysz go w ustawieniach.</p></article>
+    <article class="card cap"><svg class="icon" aria-hidden="true"><use href="../icons.svg?v=602ebe4afe#lock"/></svg><h3>Zostaje w telefonie</h3><p>Wodzik nie ma nawet dostępu do internetu, a w polach haseł niczego nie podpowiada ani nie zapamiętuje. <a href="prywatnosc">Polityka prywatności</a></p></article>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot-bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../logo.svg" alt="" width="28" height="28">Wodzik na Androida</a>
+    <nav aria-label="Linki">
+      <a href="prywatnosc">Polityka prywatności</a>
+      <a class="mail" href="#">Kontakt</a>
+      <a href="../">Strona główna</a>
+    </nav>
+    <div class="legal">© 2026 Paweł Giziński. Kod: GNU GPL 3.</div>
+  </div>
+</footer>
+<script>
+// The address is put together here, so it never appears whole in the page source for harvesters.
+const address = ["hello", "wodzik.app"].join("@");
+for (const link of document.querySelectorAll("a.mail")) {
+  link.href = `mailto:${address}?subject=Wodzik na Androida`;
+  if (link.textContent.includes("[")) link.textContent = address;
+}
+</script>
+</body>
+</html>

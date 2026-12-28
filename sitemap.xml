@@ -3,4 +3,10 @@
   <url>
     <loc>https://wodzik.app/</loc>
   </url>
+  <url>
+    <loc>https://wodzik.app/windows/</loc>
+  </url>
+  <url>
+    <loc>https://wodzik.app/android/</loc>
+  </url>
 </urlset>

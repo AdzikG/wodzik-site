@@ -69,7 +69,7 @@ const inView = new IntersectionObserver((entries) => {
 const load = () => {
   const theme = dark.matches ? "graphite" : "mist";
   for (const video of films) {
-    const stem = `filmy/${theme}-${video.dataset.film}`;
+    const stem = `../filmy/${theme}-${video.dataset.film}`;
     video.poster = `${stem}.png`;
     video.replaceChildren(
       Object.assign(document.createElement("source"), { src: `${stem}.webm`, type: "video/webm" }),
